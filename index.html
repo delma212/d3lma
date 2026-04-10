@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio D3lma_PL_ - Strona Główna</title>
+
+    <style>
+/* =========================
+    SUMMER EVENT STYLE
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #fffdf0; /* Light sand/cream */
+    color: #2c3e50;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* =========================
+    MENU
+========================= */
+.menu {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 60px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    border-bottom: 2px solid #ffeb3b; /* Sunny yellow border */
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    color: #f57c00; /* Deep orange */
+}
+
+.logo b {
+    color: #ffca28; /* Sun yellow */
+}
+
+.right {
+    display: flex;
+    gap: 30px;
+}
+
+.right a {
+    color: #546e7a;
+    font-size: 17px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.right a:hover {
+    color: #ff9800;
+    transform: translateY(-2px);
+}
+
+/* =========================
+    STRONA 1 / HERO
+========================= */
+.strona-1 {
+    min-height: 100vh;
+    padding: 100px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background: linear-gradient(135deg, #e0f7fa 0%, #fff9c4 100%); /* Sky to Sand */
+    position: relative;
+    overflow: hidden;
+}
+
+.strona-1::after {
+    content: "☀️";
+    position: absolute;
+    top: 10%;
+    right: 10%;
+    font-size: 150px;
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+.obramowka {
+    color: #e65100;
+    background: rgba(255, 152, 0, 0.15);
+    padding: 10px 25px;
+    border-radius: 100px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    border: 2px solid rgba(255, 152, 0, 0.3);
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.strona-1 h1 {
+    font-size: 90px;
+    margin-bottom: 15px;
+    color: #bf360c; /* Tropical red/orange */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+}
+
+.strona-1 p {
+    font-size: 24px;
+    color: #5d4037;
+    line-height: 1.7;
+    max-width: 700px;
+}
+
+/* =========================
+    STRONA 2 / O MNIE
+========================= */
+.strona-2 {
+    min-height: 100vh;
+    padding: 100px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+    background: #fffde7;
+    flex-wrap: wrap;
+}
+
+.o-mnie-obraz {
+    flex: 1;
+    min-width: 320px;
+    max-width: 760px;
+    position: relative;
+}
+
+.o-mnie-obraz::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 18px;
+    width: 100%;
+    height: 100%;
+    background: #ffe082; /* Sandy background */
+    border-radius: 32px;
+    z-index: 0;
+}
+
+.o-mnie-obraz img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    border-radius: 32px;
+    box-shadow: 0 20px 50px rgba(255, 167, 38, 0.2);
+    filter: saturate(1.2); /* More vibrant for summer */
+    transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.o-mnie-obraz img:hover {
+    filter: saturate(1.5);
+    transform: scale(1.03) rotate(1deg);
+}
+
+.o-mnie-text {
+    flex: 1;
+    min-width: 320px;
+    max-width: 720px;
+}
+
+.o-mnie-text h1 {
+    font-size: 62px;
+    margin-bottom: 30px;
+    color: #e65100;
+}
+
+.o-mnie-text p {
+    font-size: 21px;
+    color: #4e342e;
+    line-height: 1.75;
+    margin-bottom: 30px;
+}
+
+.statystyki {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.stat-box {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 28px 35px;
+    min-width: 200px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(255, 152, 0, 0.1);
+    border: 2px solid #fff9c4;
+    transition: 0.3s;
+}
+
+.stat-box:hover {
+    transform: translateY(-10px);
+    border-color: #ffcc80;
+    box-shadow: 0 15px 40px rgba(255, 152, 0, 0.15);
+}
+
+.stat-box h2 {
+    font-size: 42px;
+    color: #ff9800;
+    margin-bottom: 12px;
+}
+
+.stat-box span {
+    font-size: 16px;
+    color: #795548;
+    line-height: 1.5;
+    display: block;
+}
+
+/* =========================
+    STRONA 3 / PLUGINY
+========================= */
+.strona-3 {
+    min-height: 100vh;
+    padding: 100px 60px;
+    background: linear-gradient(to bottom, #fffde7, #e1f5fe); /* Sand to Water */
+}
+
+.strona-3 h1 {
+    font-size: 58px;
+    text-align: center;
+    margin-bottom: 55px;
+    color: #0277bd; /* Ocean blue */
+}
+
+.pluginy {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.gui,
+.gui-wkrotce {
+    background: #ffffff;
+    border-radius: 30px;
+    padding: 22px;
+    width: 340px;
+    box-shadow: 0 15px 35px rgba(2, 119, 189, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: 0.3s;
+    border: 1px solid #e1f5fe;
+}
+
+.gui:hover,
+.gui-wkrotce:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 45px rgba(2, 119, 189, 0.15);
+}
+
+.title-plugin {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #01579b;
+}
+
+.gui img,
+.gui-wkrotce img {
+    width: 100%;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    border: 3px solid #f1f8ff;
+}
+
+.guzik {
+    background: linear-gradient(45deg, #ff9800, #ffc107);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+    display: inline-block;
+    box-shadow: 0 5px 15px rgba(255, 152, 0, 0.3);
+}
+
+.guzik:hover {
+    background: linear-gradient(45deg, #f57c00, #ffb300);
+    transform: scale(1.08);
+    box-shadow: 0 8px 20px rgba(255, 152, 0, 0.4);
+}
+
+.fuzik-niedostepne {
+    background: #f5f5f5;
+    color: #9e9e9e;
+    padding: 14px 22px;
+    border-radius: 16px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* =========================
+    CENNIK
+========================= */
+.cennik {
+    margin-top: 90px;
+}
+
+.cennik h2 {
+    font-size: 42px;
+    text-align: center;
+    margin-bottom: 35px;
+    color: #e65100;
+}
+
+.cennik-boxy {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.cennik-card {
+    background: #ffffff;
+    border-radius: 30px;
+    padding: 35px 30px;
+    width: 360px;
+    box-shadow: 0 15px 35px rgba(255, 152, 0, 0.08);
+    text-align: center;
+    transition: 0.3s ease;
+    border: 2px solid #fff9c4;
+}
+
+.cennik-card:hover {
+    transform: translateY(-10px);
+    border-color: #ffe082;
+}
+
+.cennik-ikona {
+    font-size: 46px;
+    display: block;
+    margin-bottom: 18px;
+}
+
+.cennik-card h3 {
+    font-size: 28px;
+    color: #bf360c;
+    margin-bottom: 15px;
+}
+
+.cennik-card p {
+    font-size: 18px;
+    color: #6d4c41;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.cena {
+    display: inline-block;
+    background: #00bcd4; /* Refreshing cyan */
+    color: white;
+    font-size: 24px;
+    font-weight: 800;
+    padding: 14px 24px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0, 188, 212, 0.3);
+}
+
+/* =========================
+    STRONA 4 / OPINIE
+========================= */
+.strona-4 {
+    min-height: 60vh;
+    padding: 100px 60px;
+    background: #e0f7fa; /* Light water */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+}
+
+.strona-4::before {
+    content: "🌊";
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    opacity: 0.3;
+}
+
+.strona-4 h1 {
+    font-size: 58px;
+    margin-bottom: 20px;
+    color: #006064;
+}
+
+.strona-4 p {
+    font-size: 21px;
+    color: #00838f;
+    max-width: 700px;
+    line-height: 1.7;
+}
+
+/* =========================
+    STRONA 5 / KONTAKT
+========================= */
+.strona-5 {
+    min-height: 100vh;
+    padding: 100px 30px;
+    background: linear-gradient(to bottom, #e0f7fa, #fffde7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.kontakt-top {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.kontakt-top h1 {
+    font-size: 72px;
+    color: #e65100;
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+
+.kontakt-top p {
+    font-size: 20px;
+    color: #6d4c41;
+    max-width: 850px;
+    line-height: 1.7;
+}
+
+.kontakt-boxy {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.kontakt-card {
+    background: #ffffff;
+    width: 540px;
+    max-width: 100%;
+    padding: 42px 38px;
+    border-radius: 35px;
+    box-shadow: 0 15px 40px rgba(255, 152, 0, 0.1);
+    text-align: center;
+    transition: 0.3s ease;
+    border: 1px solid #fff9c4;
+}
+
+.kontakt-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(255, 152, 0, 0.15);
+}
+
+.ikona-box {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 30px auto;
+    background: #fff9c4;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    color: #ff9800;
+}
+
+.kontakt-card h2 {
+    font-size: 30px;
+    color: #4e342e;
+    margin-bottom: 15px;
+}
+
+.kontakt-card .opis {
+    font-size: 18px;
+    color: #795548;
+    display: block;
+    margin-bottom: 35px;
+}
+
+.copy-box {
+    background: #fffde7;
+    border: 2px solid #ffe082;
+    border-radius: 20px;
+    padding: 10px 12px 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.copy-box span {
+    margin: 0;
+    font-size: 18px;
+    color: #5d4037;
+    font-family: 'Courier New', Courier, monospace;
+    word-break: break-word;
+}
+
+.copy-box button {
+    background: #ffffff;
+    border: 1px solid #ffcc80;
+    padding: 14px 24px;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #e65100;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.copy-box button:hover {
+    background: #fff9c4;
+    transform: scale(1.05);
+}
+
+/* =========================
+    RESPONSIVE
+========================= */
+@media (max-width: 1000px) {
+    .menu {
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .right {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .strona-1,
+    .strona-2,
+    .strona-3,
+    .strona-4,
+    .strona-5 {
+        padding: 80px 25px;
+    }
+
+    .strona-1 h1 {
+        font-size: 58px;
+    }
+
+    .strona-1 p,
+    .o-mnie-text p,
+    .kontakt-top p,
+    .strona-4 p,
+    .cennik-card p {
+        font-size: 18px;
+    }
+
+    .o-mnie-text h1,
+    .strona-3 h1,
+    .strona-4 h1,
+    .kontakt-top h1 {
+        font-size: 42px;
+    }
+
+    .cennik h2 {
+        font-size: 34px;
+    }
+
+    .kontakt-card,
+    .gui,
+    .gui-wkrotce,
+    .cennik-card {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .copy-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .copy-box button {
+        width: 100%;
+    }
+
+    .stat-box {
+        width: 100%;
+    }
+}
+
+/* =========================
+   STRONY WWW
+========================= */
+.strona-41 {
+    margin-top: 120px;
+}
+
+.strona-41 h1 {
+    font-size: 64px;
+    text-align: center;
+    color: #0277bd;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.strona-41 p {
+    text-align: center;
+    font-size: 24px;
+    color: #00838f;
+    max-width: 900px;
+    margin: 0 auto 70px auto;
+    line-height: 1.7;
+}
+
+.www {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 35px;
+    flex-wrap: nowrap;
+}
+
+.gui-www {
+    width: 390px;
+    background: #ffffff;
+    border: 2px solid #e1f5fe;
+    border-radius: 34px;
+    padding: 18px;
+    box-shadow: 0 8px 25px rgba(2, 119, 189, 0.05);
+    transition: 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.gui-www:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 18px 45px rgba(2, 119, 189, 0.12);
+    border-color: #81d4fa;
+}
+
+.gui-top {
+    width: 100%;
+    height: 56px;
+    background: #f1f8ff;
+    border-radius: 22px 22px 0 0;
+    border: 1px solid #e1f5fe;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 16px;
+    gap: 12px;
+    margin-bottom: 0;
+}
+
+.kropki {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.kropka1,
+.kropka2,
+.kropka3 {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.kropka1 {
+    background: #ff8a65; /* Coral */
+}
+
+.kropka2 {
+    background: #ffd54f; /* Sun */
+}
+
+.kropka3 {
+    background: #81c784; /* Palm leaf */
+}
+
+.adres {
+    margin-left: 10px;
+    background: #ffffff;
+    border: 1px solid #e1f5fe;
+    color: #546e7a;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-family: monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+}
+
+.obrazwww {
+    width: 100%;
+    height: 290px;
+    overflow: hidden;
+    border-left: 1px solid #e1f5fe;
+    border-right: 1px solid #e1f5fe;
+    border-bottom: 1px solid #e1f5fe;
+    border-radius: 0 0 18px 18px;
+    background: #f8fdff;
+}
+
+.obrazwww img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: 0.4s ease;
+}
+
+.gui-www:hover .obrazwww img {
+    transform: scale(1.05);
+}
+
+.title {
+    padding: 32px 18px 10px 18px;
+}
+
+.title span {
+    display: block;
+    font-size: 26px;
+    font-weight: 800;
+    color: #01579b;
+    margin-bottom: 16px;
+}
+
+.title p {
+    margin: 0;
+    text-align: left;
+    font-size: 17px;
+    color: #455a64;
+    line-height: 1.8;
+}
+
+.koniec {
+    padding: 18px 18px 24px 18px;
+}
+
+.koniec a,
+.koniec span {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.koniec a {
+    color: #ff9800;
+    transition: 0.2s ease;
+}
+
+.koniec a:hover {
+    color: #f57c00;
+    padding-left: 6px;
+}
+
+.koniec span {
+    color: #b0bec5;
+}
+
+/* =========================
+   RESPONSIVE WWW
+========================= */
+@media (max-width: 1300px) {
+    .www {
+        flex-wrap: wrap;
+    }
+
+    .gui-www {
+        width: 100%;
+        max-width: 420px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .strona-41 h1 {
+        font-size: 46px;
+    }
+
+    .strona-41 p {
+        font-size: 18px;
+        margin-bottom: 45px;
+    }
+
+    .top-obraz {
+        height: 240px;
+    }
+
+    .title span {
+        font-size: 22px;
+    }
+
+    .title p {
+        font-size: 16px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- MENU -->
+    <div class="menu">
+        <a href="#start" class="logo">D3lma_PL_<b>.</b></a>
+
+        <div class="right">
+            <a href="#o-mnie">O mnie</a>
+            <a href="#pluginy">Pluginy</a>
+            <a href="#www">Strony www</a>
+            <a href="#opinie">Opinie</a>
+            <a href="#kontakt">Kontakt</a>
+            <a href="https://d3lma-nauka.netlify.app">Nauka</a>
+        </div>
+    </div>
+
+    <!-- STRONA 1 -->
+    <div class="strona-1" id="start">
+        <span class="obramowka">GOTOWY DO PRACY</span>
+        <h1>Plugin Developer</h1>
+        <p>
+            Tworzę pluginy do Minecrafta oraz proste strony internetowe
+            z nowoczesnym wyglądem.
+        </p>
+    </div>
+
+    <!-- STRONA 2 -->
+    <div class="strona-2" id="o-mnie">
+        <div class="o-mnie-obraz">
+            <img src="/assets/o-mnie.png" alt="O mnie">
+        </div>
+
+        <div class="o-mnie-text">
+            <h1>O mnie</h1>
+
+            <p>
+                Od dwóch lat zajmuję się projektowaniem pluginów. Lubię robić rzeczy tak, żeby
+                wyglądały schludnie, działały dobrze i nie były zrobione byle jak.
+            </p>
+
+            <p>
+                Równolegle rozwijam się w HTML, CSS, JavaScript i podstawach programowania.
+                Łączę wygląd z funkcjonalnością, żeby projekt był nie tylko ładny,
+                ale też wygodny w użyciu.
+            </p>
+
+            <div class="statystyki">
+                <div class="stat-box">
+                    <h2>2+</h2>
+                    <span>Lat doświadczenia</span>
+                </div>
+
+                <div class="stat-box">
+                    <h2>0+</h2>
+                    <span>Zrealizowanych projektów</span>
+                </div>
+
+                <div class="stat-box">
+                    <h2>0%</h2>
+                    <span>Zadowolonych klientów</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STRONA 3 -->
+    <div class="strona-3" id="pluginy">
+        <h1>Pluginy</h1>
+
+        <div class="pluginy">
+            <div class="gui">
+                <span class="title-plugin">Plugin na pomoc</span>
+                <img src="/assets/pomoc.png" alt="Obraz z pluginu">
+                <a href="https://modrinth.com/plugin/rapcode-pomoc" class="guzik" target="_blank">Pobierz plugin</a>
+            </div>
+
+            <div class="gui">
+                <span class="title-plugin">Plugin na Nagrode Discord</span>
+                <img src="/assets/nagroda-discord.png" alt="Obraz z pluginu">
+                <a href="https://modrinth.com/plugin/fizihub-nagrodadiscord" class="guzik" target="_blank">Pobierz plugin</a>
+            </div>
+
+            <div class="gui-wkrotce">
+                <span class="title-plugin">Plugin Wkrótce</span>
+                <img src="/assets/111.png" alt="Obraz z pluginu">
+                <span class="fuzik-niedostepne">NIEDOSTĘPNE</span>
+            </div>
+        </div>
+
+        <div class="strona-41" id="www">
+            <h1>Strony Internetowe</h1>
+            <p>
+                Nowoczesny design zamknięty w kodzie. Każdy projekt to połączenie estetyki z wydajnością.
+            </p>
+            <div class="www">
+
+                <div class="gui-www">
+                    <div class="kropka1"></div> <div class="kropka2"></div> <div class="kropka3"></div> <div class="adres">
+                        demo-d3lma.netfily.app
+                    </div>
+                    <div class="obrazwww">
+                        <img src="/assets/www1.png" alt="www">
+                    </div>
+                    <div class="title">
+                        <span>Portfolio</span>
+                        <p>
+                            Rodziaj portfolio na zamówienie
+                        </p>
+                    </div>
+                    <div class="koniec">
+                        <a href="https://demo-d3lma.netlify.app">Zobacz demo ↪</a>
+                    </div>
+                </div>
+
+                <div class="gui-www">
+                    <div class="kropka1"></div> <div class="kropka2"></div> <div class="kropka3"></div> <div class="adres">
+                        wkrótce
+                    </div>
+                    <div class="obrazwww">
+                        <img src="/assets/o-mnie.png" alt="www">
+                    </div>
+                    <div class="title">
+                        <span>Wkrótce</span>
+                        <p>
+                            Rodziaj strony wkrótce
+                        </p>
+                    </div>
+                    <div class="koniec">
+                        <span>NIEDOSTĘPNE</span>
+                    </div>
+                </div>
+
+                <div class="gui-www">
+                    <div class="kropka1"></div> <div class="kropka2"></div> <div class="kropka3"></div> <div class="adres">
+                        wkrótce
+                    </div>
+                    <div class="obrazwww">
+                        <img src="/assets/o-mnie.png" alt="www">
+                    </div>
+                    <div class="title">
+                        <span>Wkrótce</span>
+                        <p>
+                            Rodziaj strony wkrótce
+                        </p>
+                    </div>
+                    <div class="koniec">
+                        <span>NIEDOSTĘPNE</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="cennik">
+            <h2>Cennik</h2>
+
+            <div class="cennik-boxy">
+                <div class="cennik-card">
+                    <span class="cennik-ikona">🧩</span>
+                    <h3>Plugin Minecraft</h3>
+                    <p>Tworzenie pluginów na zamówienie, zależnie od trudności i funkcji.</p>
+                    <div class="cena">40zł – 100zł</div>
+                </div>
+
+                <div class="cennik-card">
+                    <span class="cennik-ikona">💻</span>
+                    <h3>Strona WWW</h3>
+                    <p>Nowoczesne strony internetowe, portfolio, landing page i proste projekty.</p>
+                    <div class="cena">60zł – 150zł</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STRONA 4 -->
+    <div class="strona-4" id="opinie">
+        <h1>Opinie</h1>
+        <p>
+            Tu są wasze opinie
+        </p>
+    </div>
+
+    <!-- STRONA 5 -->
+    <div class="strona-5" id="kontakt">
+        <div class="kontakt-top">
+            <h1>Skontaktuj się</h1>
+            <p>
+                Masz pomysł na projekt? Chcesz nawiązać współpracę?
+                Skopiuj moje dane kontaktowe poniżej.
+            </p>
+        </div>
+
+        <div class="kontakt-boxy">
+            <div class="kontakt-card">
+                <div class="ikona-box">✉</div>
+                <h2>Email</h2>
+                <span class="opis">Skopiuj adres, aby wysłać wiadomość.</span>
+
+                <div class="copy-box">
+                    <span id="emailText">kontakt.d3lma@gmail.com</span>
+                    <button onclick="kopiujTekst('emailText', this)">Kopiuj</button>
+                </div>
+            </div>
+
+            <div class="kontakt-card">
+                <div class="ikona-box">🎮</div>
+                <h2>Discord</h2>
+                <span class="opis">Dodaj mnie do znajomych, aby porozmawiać.</span>
+
+                <div class="copy-box">
+                    <span id="discordText">d3lma_pl_</span>
+                    <button onclick="kopiujTekst('discordText', this)">Kopiuj</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function kopiujTekst(id, btn) {
+            const tekst = document.getElementById(id).innerText;
+
+            navigator.clipboard.writeText(tekst).then(() => {
+                const stary = btn.innerText;
+                btn.innerText = "Skopiowano!";
+
+                setTimeout(() => {
+                    btn.innerText = stary;
+                }, 1500);
+            });
+        }
+    </script>
+
+</body>
+</html>
